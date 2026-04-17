@@ -1,0 +1,283 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f4f0e8;
+    --card: #fffdf9;
+    --ink: #1a1714;
+    --ink-light: #6b6460;
+    --accent: #c8501a;
+    --accent-dk: #a03d12;
+    --border: #ddd8d0;
+    --input-bg: #f9f7f3;
+    --legend-bg: #1a1714;
+    --legend-fg: #f4f0e8;
+    --radius: 10px;
+    --shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
+    --font-head: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(200, 80, 26, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(26, 23, 20, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--ink);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.page-wrapper {
+    width: 100%;
+    max-width: 680px;
+}
+
+.form-card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 52px 52px 48px;
+    border: 1px solid var(--border);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.form-header {
+    margin-bottom: 40px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200, 80, 26, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.form-header h1 {
+    font-family: var(--font-head);
+    font-size: 2.6rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    font-weight: 300;
+}
+
+/* ============================================================
+   FIELDSET
+   ============================================================ */
+fieldset {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 20px;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+legend {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--legend-bg);
+    color: var(--legend-fg);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-left: 4px;
+}
+
+/* ============================================================
+   FORM GROUPS
+   ============================================================ */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-row.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 7px;
+    letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #b0aaa4;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(200, 80, 26, 0.12);
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6460' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ============================================================
+   RADIO & CHECKBOX
+   ============================================================ */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.radio-label,
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+}
+
+.radio-label:hover,
+.check-label:hover {
+    border-color: var(--accent);
+    background: #fff;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   TERMS ROW
+   ============================================================ */
+.terms-row {
+    margin-bottom: 24px;
+}
+
+.terms-row .check-label {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+}
+
+.terms-row a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ============================================================
+   SUBMIT BUTTON
+   ============================================================ */
+.btn-submit {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 20px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(200, 80, 26, 0.30);
+}
+
+.btn-submit:hover {
+    background: var(--accent-dk);
+    box-shadow: 0 6px 28px rgba(200, 80, 26, 0.40);
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
